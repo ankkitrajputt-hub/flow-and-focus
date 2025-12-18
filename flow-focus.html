@@ -1,0 +1,2728 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>Flow & Focus</title>
+  
+  <!-- PWA Manifest (inline base64) -->
+  <link rel="manifest" href="data:application/json;base64,eyJuYW1lIjoiRmxvdyAmIEZvY3VzIiwic2hvcnRfbmFtZSI6IkZsb3ciLCJkZXNjcmlwdGlvbiI6IllvdXIgcGVyc29uYWxpemVkIHByb2R1Y3Rpdml0eSBpbnRlcnZlbnRpb24gc3lzdGVtIiwic3RhcnRfdXJsIjoiLyIsImRpc3BsYXkiOiJzdGFuZGFsb25lIiwiYmFja2dyb3VuZF9jb2xvciI6IiNGQ0ZCRjciLCJ0aGVtZV9jb2xvciI6IiMyREQ0QkYifQ==">
+  <meta name="theme-color" content="#2DD4BF">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+  
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;800&display=swap" rel="stylesheet">
+  
+  <style>
+    /* ===== CSS VARIABLES ===== */
+    :root {
+      /* Base */
+      --bg-cream: #FCFBF7;
+      --bg-card: #FFFFFF;
+      --text-dark: #1A1A1A;
+      --text-muted: #6B7280;
+      
+      /* State Colors */
+      --slump-color: #F59E0B;
+      --grind-color: #2DD4BF;
+      --flow-color: #A78BFA;
+      
+      /* Semantic */
+      --red-low: #EF4444;
+      --yellow-mid: #FBBF24;
+      --green-high: #10B981;
+      
+      /* Shadows */
+      --shadow-sm: 0 2px 8px rgba(0,0,0,0.08);
+      --shadow-md: 0 4px 16px rgba(0,0,0,0.12);
+      --shadow-lg: 0 8px 32px rgba(0,0,0,0.16);
+      
+      /* Spacing */
+      --space-xs: 4px;
+      --space-sm: 8px;
+      --space-md: 16px;
+      --space-lg: 24px;
+      --space-xl: 32px;
+      --space-2xl: 48px;
+    }
+    
+    /* ===== RESET & BASE ===== */
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+    
+    html {
+      font-size: 16px;
+      -webkit-text-size-adjust: 100%;
+    }
+    
+    body {
+      font-family: 'Nunito', -apple-system, BlinkMacSystemFont, sans-serif;
+      background: var(--bg-cream);
+      color: var(--text-dark);
+      line-height: 1.6;
+      min-height: 100vh;
+      overflow-x: hidden;
+    }
+    
+    /* ===== TYPOGRAPHY ===== */
+    h1 { font-size: 2rem; font-weight: 800; }
+    h2 { font-size: 1.5rem; font-weight: 700; }
+    h3 { font-size: 1.25rem; font-weight: 600; }
+    p { font-size: 1rem; }
+    small { font-size: 0.875rem; }
+    
+    /* ===== HEADER ===== */
+    .header {
+      position: sticky;
+      top: 0;
+      background: var(--bg-cream);
+      border-bottom: 1px solid rgba(0,0,0,0.05);
+      padding: var(--space-md);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      z-index: 100;
+    }
+    
+    .header-title {
+      font-size: 1.25rem;
+      font-weight: 800;
+      background: linear-gradient(135deg, var(--grind-color), var(--flow-color));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+    
+    .header-btn {
+      width: 44px;
+      height: 44px;
+      border: none;
+      background: var(--bg-card);
+      border-radius: 12px;
+      cursor: pointer;
+      font-size: 1.25rem;
+      box-shadow: var(--shadow-sm);
+      transition: transform 0.2s, box-shadow 0.2s;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    
+    .header-btn:hover {
+      transform: translateY(-2px);
+      box-shadow: var(--shadow-md);
+    }
+    
+    .header-btn:active {
+      transform: translateY(0);
+    }
+    
+    /* ===== MAIN CONTAINER ===== */
+    .container {
+      padding: var(--space-md);
+      max-width: 100%;
+      padding-bottom: 100px;
+    }
+    
+    @media (min-width: 768px) {
+      .container {
+        padding: var(--space-lg);
+        max-width: 800px;
+        margin: 0 auto;
+      }
+    }
+    
+    /* ===== CARDS ===== */
+    .card {
+      background: var(--bg-card);
+      border-radius: 20px;
+      padding: var(--space-lg);
+      margin-bottom: var(--space-md);
+      box-shadow: var(--shadow-sm);
+    }
+    
+    .card-title {
+      font-size: 0.875rem;
+      font-weight: 600;
+      color: var(--text-muted);
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      margin-bottom: var(--space-sm);
+    }
+    
+    /* ===== COUNTDOWN CARD ===== */
+    .countdown-card {
+      text-align: center;
+      background: linear-gradient(135deg, var(--bg-card) 0%, #F0FDFA 100%);
+    }
+    
+    .countdown-timer {
+      font-size: 3rem;
+      font-weight: 800;
+      color: var(--grind-color);
+      margin: var(--space-sm) 0;
+    }
+    
+    .countdown-timer.overdue {
+      color: var(--red-low);
+      animation: pulse-overdue 1s ease-in-out infinite;
+    }
+    
+    @keyframes pulse-overdue {
+      0%, 100% { opacity: 1; }
+      50% { opacity: 0.6; }
+    }
+    
+    .countdown-progress-container {
+      height: 8px;
+      background: #E5E7EB;
+      border-radius: 4px;
+      overflow: hidden;
+      margin-top: var(--space-md);
+    }
+    
+    .countdown-progress {
+      height: 100%;
+      width: 0%;
+      background: var(--green-high);
+      border-radius: 4px;
+      transition: width 1s linear, background 0.3s;
+    }
+    
+    /* ===== BLOB CHARACTER ===== */
+    .blob-container {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: var(--space-xl) 0;
+    }
+    
+    .blob {
+      width: 150px;
+      height: 150px;
+      background: var(--grind-color);
+      border-radius: 40% 60% 60% 40% / 50% 50% 50% 50%;
+      position: relative;
+      transition: all 0.5s ease;
+      box-shadow: var(--shadow-md);
+    }
+    
+    /* Blob Eyes */
+    .blob-eyes {
+      position: absolute;
+      top: 35%;
+      left: 50%;
+      transform: translateX(-50%);
+      display: flex;
+      gap: 30px;
+    }
+    
+    .blob-eye {
+      width: 14px;
+      height: 14px;
+      background: var(--text-dark);
+      border-radius: 50%;
+      transition: all 0.5s ease;
+    }
+    
+    /* Blob Mouth */
+    .blob-mouth {
+      position: absolute;
+      bottom: 30%;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 30px;
+      height: 15px;
+      border: 3px solid var(--text-dark);
+      border-top: none;
+      border-radius: 0 0 30px 30px;
+      transition: all 0.5s ease;
+    }
+    
+    /* Slump State (0-30) */
+    .blob.slump {
+      background: var(--slump-color);
+      border-radius: 30% 70% 70% 30% / 60% 40% 60% 40%;
+      transform: scaleY(0.9);
+      animation: wobble 2s ease-in-out infinite;
+    }
+    
+    .blob.slump .blob-eye {
+      height: 8px;
+      opacity: 0.7;
+    }
+    
+    .blob.slump .blob-mouth {
+      border-radius: 30px 30px 0 0;
+      border-top: 3px solid var(--text-dark);
+      border-bottom: none;
+      height: 10px;
+    }
+    
+    @keyframes wobble {
+      0%, 100% { transform: translateY(0) scaleY(0.9); }
+      50% { transform: translateY(5px) scaleY(0.85); }
+    }
+    
+    /* Grind State (31-70) */
+    .blob.grind {
+      background: var(--grind-color);
+      border-radius: 40% 60% 60% 40% / 50% 50% 50% 50%;
+      animation: breathe 3s ease-in-out infinite;
+    }
+    
+    @keyframes breathe {
+      0%, 100% { transform: scale(1); }
+      50% { transform: scale(1.05); }
+    }
+    
+    /* Flow State (71-100) */
+    .blob.flow {
+      background: linear-gradient(135deg, var(--flow-color), var(--yellow-mid));
+      border-radius: 50% 50% 50% 50% / 60% 60% 40% 40%;
+      box-shadow: 0 0 40px rgba(167, 139, 250, 0.5), var(--shadow-md);
+      animation: pulse 0.8s ease-in-out infinite, float 2s ease-in-out infinite;
+    }
+    
+    .blob.flow .blob-eye {
+      width: 16px;
+      height: 16px;
+      background: radial-gradient(circle, #FFF 30%, var(--flow-color));
+      animation: sparkle 1.5s ease-in-out infinite;
+    }
+    
+    .blob.flow .blob-mouth {
+      width: 35px;
+      height: 18px;
+    }
+    
+    @keyframes pulse {
+      0%, 100% { transform: scale(1) rotate(-2deg); }
+      50% { transform: scale(1.08) rotate(2deg); }
+    }
+    
+    @keyframes float {
+      0%, 100% { margin-top: 0; }
+      50% { margin-top: -10px; }
+    }
+    
+    @keyframes sparkle {
+      0%, 100% { opacity: 1; }
+      50% { opacity: 0.6; transform: scale(1.2); }
+    }
+    
+    /* Blob Message */
+    .blob-message {
+      margin-top: var(--space-lg);
+      padding: var(--space-md);
+      background: var(--bg-cream);
+      border-radius: 16px;
+      text-align: center;
+      max-width: 300px;
+      font-weight: 600;
+      opacity: 0;
+      transform: translateY(10px);
+      transition: opacity 0.3s, transform 0.3s;
+    }
+    
+    .blob-message.show {
+      opacity: 1;
+      transform: translateY(0);
+    }
+    
+    .blob-message.slump { color: var(--slump-color); }
+    .blob-message.grind { color: var(--grind-color); }
+    .blob-message.flow { color: var(--flow-color); }
+    
+    /* ===== SLIDER ===== */
+    .slider-container {
+      padding: var(--space-md) 0;
+    }
+    
+    .slider-label {
+      font-weight: 600;
+      margin-bottom: var(--space-md);
+      display: block;
+      text-align: center;
+    }
+    
+    input[type="range"] {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 100%;
+      height: 12px;
+      border-radius: 6px;
+      background: linear-gradient(to right, 
+        var(--red-low) 0%, 
+        var(--yellow-mid) 50%, 
+        var(--green-high) 100%
+      );
+      outline: none;
+      cursor: pointer;
+    }
+    
+    input[type="range"]::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      background: white;
+      border: 4px solid var(--grind-color);
+      cursor: pointer;
+      box-shadow: var(--shadow-md);
+      transition: transform 0.2s, border-color 0.3s;
+    }
+    
+    input[type="range"]::-webkit-slider-thumb:hover {
+      transform: scale(1.15);
+    }
+    
+    input[type="range"]::-moz-range-thumb {
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      background: white;
+      border: 4px solid var(--grind-color);
+      cursor: pointer;
+      box-shadow: var(--shadow-md);
+    }
+    
+    .slider-labels {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-top: var(--space-md);
+      font-size: 0.875rem;
+      color: var(--text-muted);
+    }
+    
+    .current-value {
+      font-size: 1.5rem;
+      font-weight: 800;
+      color: var(--text-dark);
+      background: var(--bg-cream);
+      padding: var(--space-xs) var(--space-md);
+      border-radius: 20px;
+    }
+    
+    /* ===== ACTIVITY SELECT ===== */
+    .activity-select-container {
+      margin-top: var(--space-md);
+    }
+    
+    .activity-select-container label {
+      font-size: 0.875rem;
+      color: var(--text-muted);
+      display: block;
+      margin-bottom: var(--space-sm);
+    }
+    
+    select {
+      width: 100%;
+      padding: var(--space-md);
+      font-size: 1rem;
+      font-family: inherit;
+      border: 2px solid #E5E7EB;
+      border-radius: 12px;
+      background: white;
+      cursor: pointer;
+      appearance: none;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='24' viewBox='0 0 24 24' fill='none' stroke='%236B7280' stroke-width='2'%3E%3Cpolyline points='6,9 12,15 18,9'%3E%3C/polyline%3E%3C/svg%3E");
+      background-repeat: no-repeat;
+      background-position: right 12px center;
+      background-size: 20px;
+    }
+    
+    select:focus {
+      outline: none;
+      border-color: var(--grind-color);
+    }
+    
+    /* ===== BUTTONS ===== */
+    .primary-btn {
+      width: 100%;
+      padding: var(--space-md) var(--space-lg);
+      font-size: 1.125rem;
+      font-weight: 700;
+      font-family: inherit;
+      color: white;
+      background: linear-gradient(135deg, var(--grind-color), #14B8A6);
+      border: none;
+      border-radius: 16px;
+      cursor: pointer;
+      box-shadow: var(--shadow-md);
+      transition: transform 0.2s, box-shadow 0.2s;
+      margin-top: var(--space-lg);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: var(--space-sm);
+    }
+    
+    .primary-btn:hover {
+      transform: translateY(-2px);
+      box-shadow: var(--shadow-lg);
+    }
+    
+    .primary-btn:active {
+      transform: translateY(0);
+    }
+    
+    .primary-btn:disabled {
+      opacity: 0.6;
+      cursor: not-allowed;
+      transform: none;
+    }
+    
+    .secondary-btn {
+      padding: var(--space-sm) var(--space-md);
+      font-size: 0.875rem;
+      font-weight: 600;
+      font-family: inherit;
+      color: var(--text-dark);
+      background: var(--bg-cream);
+      border: 2px solid #E5E7EB;
+      border-radius: 12px;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+    
+    .secondary-btn:hover {
+      border-color: var(--grind-color);
+      background: #F0FDFA;
+    }
+    
+    .danger-btn {
+      padding: var(--space-sm) var(--space-md);
+      font-size: 0.875rem;
+      font-weight: 600;
+      font-family: inherit;
+      color: white;
+      background: var(--red-low);
+      border: none;
+      border-radius: 12px;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+    
+    .danger-btn:hover {
+      background: #DC2626;
+    }
+    
+    /* ===== DAILY SCORE ===== */
+    .daily-score-card {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-md);
+    }
+    
+    .daily-average {
+      font-size: 2rem;
+      font-weight: 800;
+    }
+    
+    .daily-average span {
+      font-size: 1rem;
+      color: var(--text-muted);
+      font-weight: 400;
+    }
+    
+    .logs-count {
+      font-size: 0.875rem;
+      color: var(--text-muted);
+    }
+    
+    .mini-chart {
+      display: flex;
+      gap: 4px;
+      align-items: flex-end;
+      height: 40px;
+    }
+    
+    .mini-bar {
+      width: 8px;
+      border-radius: 4px;
+      transition: height 0.3s;
+    }
+    
+    /* ===== WEEKLY CHART ===== */
+    .weekly-chart h3 {
+      margin-bottom: var(--space-md);
+    }
+    
+    .chart-container {
+      display: flex;
+      gap: 8px;
+      align-items: flex-end;
+      height: 150px;
+      padding: var(--space-md) 0;
+    }
+    
+    .bar {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      position: relative;
+    }
+    
+    .bar-fill {
+      width: 100%;
+      max-width: 40px;
+      border-radius: 8px 8px 0 0;
+      transform-origin: bottom;
+      animation: growBar 0.8s ease-out forwards;
+      transition: height 0.3s;
+    }
+    
+    @keyframes growBar {
+      from { transform: scaleY(0); }
+      to { transform: scaleY(1); }
+    }
+    
+    .bar-label {
+      margin-top: var(--space-sm);
+      font-size: 0.75rem;
+      font-weight: 600;
+      color: var(--text-muted);
+    }
+    
+    .bar-value {
+      position: absolute;
+      top: -24px;
+      font-size: 0.75rem;
+      font-weight: 700;
+      color: var(--text-dark);
+    }
+    
+    .bar-fill.empty {
+      background: #E5E7EB !important;
+      height: 10px !important;
+      opacity: 0.5;
+    }
+    
+    /* ===== MONTHLY CALENDAR ===== */
+    .monthly-calendar h3 {
+      margin-bottom: var(--space-md);
+    }
+    
+    .calendar-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: var(--space-md);
+    }
+    
+    .calendar-header h3 {
+      margin: 0;
+    }
+    
+    .nav-btn {
+      width: 36px;
+      height: 36px;
+      border: none;
+      background: var(--bg-cream);
+      border-radius: 8px;
+      cursor: pointer;
+      font-size: 1rem;
+      transition: background 0.2s;
+    }
+    
+    .nav-btn:hover {
+      background: #E5E7EB;
+    }
+    
+    .calendar-grid {
+      display: grid;
+      grid-template-columns: repeat(7, 1fr);
+      gap: 4px;
+    }
+    
+    .day-name {
+      text-align: center;
+      font-size: 0.75rem;
+      font-weight: 600;
+      color: var(--text-muted);
+      padding: var(--space-sm) 0;
+    }
+    
+    .day-cell {
+      aspect-ratio: 1;
+      border-radius: 8px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.875rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: transform 0.2s;
+    }
+    
+    .day-cell:hover:not(.empty):not(.future) {
+      transform: scale(1.1);
+    }
+    
+    .day-cell.empty {
+      cursor: default;
+    }
+    
+    .day-cell.score-none { background: #F3F4F6; color: #9CA3AF; }
+    .day-cell.score-low { background: #FEE2E2; color: #991B1B; }
+    .day-cell.score-mid-low { background: #FEF3C7; color: #92400E; }
+    .day-cell.score-mid { background: #D1FAE5; color: #065F46; }
+    .day-cell.score-high { background: #A7F3D0; color: #065F46; }
+    
+    .day-cell.today {
+      border: 3px solid var(--grind-color);
+      font-weight: 800;
+    }
+    
+    .day-cell.future {
+      opacity: 0.3;
+      pointer-events: none;
+    }
+    
+    /* ===== MODALS ===== */
+    .modal-overlay {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: rgba(0,0,0,0.5);
+      backdrop-filter: blur(4px);
+      z-index: 1000;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: var(--space-md);
+    }
+    
+    .modal-overlay.active {
+      display: flex;
+    }
+    
+    .modal {
+      background: var(--bg-card);
+      border-radius: 24px;
+      padding: var(--space-xl);
+      width: 100%;
+      max-width: 420px;
+      max-height: 90vh;
+      overflow-y: auto;
+      box-shadow: var(--shadow-lg);
+      animation: modalSlideIn 0.3s ease;
+    }
+    
+    @keyframes modalSlideIn {
+      from {
+        opacity: 0;
+        transform: translateY(20px) scale(0.95);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+      }
+    }
+    
+    .modal-title {
+      font-size: 1.5rem;
+      font-weight: 800;
+      margin-bottom: var(--space-md);
+      text-align: center;
+    }
+    
+    .modal-subtitle {
+      color: var(--text-muted);
+      text-align: center;
+      margin-bottom: var(--space-lg);
+    }
+    
+    /* ===== ONBOARDING ===== */
+    .onboarding-step {
+      display: none;
+    }
+    
+    .onboarding-step.active {
+      display: block;
+    }
+    
+    .onboarding-emoji {
+      font-size: 4rem;
+      text-align: center;
+      margin-bottom: var(--space-md);
+    }
+    
+    .frequency-options {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-sm);
+      margin-bottom: var(--space-lg);
+    }
+    
+    .frequency-option {
+      padding: var(--space-md);
+      border: 2px solid #E5E7EB;
+      border-radius: 16px;
+      cursor: pointer;
+      transition: all 0.2s;
+      background: white;
+    }
+    
+    .frequency-option:hover {
+      border-color: var(--grind-color);
+      background: #F0FDFA;
+    }
+    
+    .frequency-option.selected {
+      border-color: var(--grind-color);
+      background: #F0FDFA;
+    }
+    
+    .frequency-option.recommended {
+      position: relative;
+    }
+    
+    .frequency-option.recommended::after {
+      content: '⭐ RECOMMENDED';
+      position: absolute;
+      top: -10px;
+      right: 12px;
+      font-size: 0.625rem;
+      font-weight: 700;
+      color: var(--grind-color);
+      background: white;
+      padding: 2px 8px;
+      border-radius: 8px;
+    }
+    
+    .frequency-option-title {
+      font-weight: 700;
+      margin-bottom: var(--space-xs);
+    }
+    
+    .frequency-option-desc {
+      font-size: 0.875rem;
+      color: var(--text-muted);
+    }
+    
+    .custom-frequency {
+      display: flex;
+      align-items: center;
+      gap: var(--space-sm);
+    }
+    
+    .custom-frequency input {
+      width: 80px;
+      padding: var(--space-sm);
+      font-size: 1rem;
+      font-family: inherit;
+      border: 2px solid #E5E7EB;
+      border-radius: 8px;
+      text-align: center;
+    }
+    
+    .custom-frequency input:focus {
+      outline: none;
+      border-color: var(--grind-color);
+    }
+    
+    .time-inputs {
+      display: flex;
+      gap: var(--space-md);
+      margin-bottom: var(--space-lg);
+    }
+    
+    .time-inputs > div {
+      flex: 1;
+    }
+    
+    .time-inputs label {
+      display: block;
+      font-size: 0.875rem;
+      color: var(--text-muted);
+      margin-bottom: var(--space-sm);
+    }
+    
+    .time-inputs input {
+      width: 100%;
+      padding: var(--space-md);
+      font-size: 1rem;
+      font-family: inherit;
+      border: 2px solid #E5E7EB;
+      border-radius: 12px;
+    }
+    
+    .time-inputs input:focus {
+      outline: none;
+      border-color: var(--grind-color);
+    }
+    
+    .checkbox-label {
+      display: flex;
+      align-items: center;
+      gap: var(--space-sm);
+      cursor: pointer;
+      font-size: 0.875rem;
+    }
+    
+    .checkbox-label input {
+      width: 20px;
+      height: 20px;
+      accent-color: var(--grind-color);
+    }
+    
+    .notification-preview {
+      background: var(--bg-cream);
+      padding: var(--space-md);
+      border-radius: 12px;
+      margin-bottom: var(--space-lg);
+      font-size: 0.875rem;
+    }
+    
+    .notification-preview strong {
+      display: block;
+      margin-bottom: var(--space-xs);
+    }
+    
+    .skip-btn {
+      width: 100%;
+      padding: var(--space-md);
+      font-size: 1rem;
+      font-weight: 600;
+      font-family: inherit;
+      color: var(--text-muted);
+      background: none;
+      border: none;
+      cursor: pointer;
+      margin-top: var(--space-sm);
+    }
+    
+    .skip-btn:hover {
+      color: var(--text-dark);
+    }
+    
+    .success-icon {
+      width: 80px;
+      height: 80px;
+      background: linear-gradient(135deg, var(--green-high), var(--grind-color));
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 2.5rem;
+      margin: 0 auto var(--space-lg);
+      animation: successPop 0.5s ease;
+    }
+    
+    @keyframes successPop {
+      0% { transform: scale(0); }
+      70% { transform: scale(1.1); }
+      100% { transform: scale(1); }
+    }
+    
+    /* ===== NOTIFICATION MODAL ===== */
+    .notification-modal-content {
+      text-align: center;
+    }
+    
+    .notification-modal-content .blob-container {
+      padding: var(--space-md) 0;
+    }
+    
+    .snooze-buttons {
+      display: flex;
+      gap: var(--space-sm);
+      margin-top: var(--space-md);
+    }
+    
+    .snooze-buttons button {
+      flex: 1;
+    }
+    
+    /* ===== SETTINGS PANEL ===== */
+    .settings-panel {
+      position: fixed;
+      top: 0;
+      right: -400px;
+      width: 400px;
+      max-width: 90vw;
+      height: 100vh;
+      background: white;
+      box-shadow: var(--shadow-lg);
+      z-index: 1001;
+      transition: right 0.3s ease;
+      overflow-y: auto;
+    }
+    
+    .settings-panel.active {
+      right: 0;
+    }
+    
+    .settings-overlay {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: rgba(0,0,0,0.5);
+      z-index: 1000;
+      display: none;
+    }
+    
+    .settings-overlay.active {
+      display: block;
+    }
+    
+    .settings-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: var(--space-lg);
+      border-bottom: 1px solid #E5E7EB;
+      position: sticky;
+      top: 0;
+      background: white;
+      z-index: 10;
+    }
+    
+    .settings-header h2 {
+      margin: 0;
+    }
+    
+    .close-btn {
+      width: 36px;
+      height: 36px;
+      border: none;
+      background: var(--bg-cream);
+      border-radius: 8px;
+      cursor: pointer;
+      font-size: 1.25rem;
+      transition: background 0.2s;
+    }
+    
+    .close-btn:hover {
+      background: #E5E7EB;
+    }
+    
+    .setting-group {
+      padding: var(--space-lg);
+      border-bottom: 1px solid #E5E7EB;
+    }
+    
+    .setting-group > label:first-child {
+      display: block;
+      font-weight: 600;
+      margin-bottom: var(--space-md);
+    }
+    
+    .setting-value {
+      margin-top: var(--space-sm);
+      font-size: 0.875rem;
+      color: var(--text-muted);
+    }
+    
+    .setting-value strong {
+      color: var(--text-dark);
+      font-size: 1rem;
+    }
+    
+    .setting-hint {
+      font-size: 0.75rem;
+      color: var(--text-muted);
+      margin-top: var(--space-sm);
+    }
+    
+    .info-box {
+      background: var(--bg-cream);
+      border-radius: 12px;
+    }
+    
+    .settings-buttons {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-sm);
+    }
+    
+    /* ===== DAY DETAILS MODAL ===== */
+    .day-details-list {
+      max-height: 300px;
+      overflow-y: auto;
+    }
+    
+    .log-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: var(--space-md);
+      border-bottom: 1px solid #E5E7EB;
+    }
+    
+    .log-item:last-child {
+      border-bottom: none;
+    }
+    
+    .log-time {
+      font-weight: 600;
+    }
+    
+    .log-score {
+      font-size: 1.25rem;
+      font-weight: 800;
+    }
+    
+    .log-activity {
+      font-size: 0.875rem;
+      color: var(--text-muted);
+    }
+    
+    /* ===== TOAST ===== */
+    .toast {
+      position: fixed;
+      bottom: 24px;
+      left: 50%;
+      transform: translateX(-50%) translateY(100px);
+      background: var(--text-dark);
+      color: white;
+      padding: var(--space-md) var(--space-lg);
+      border-radius: 12px;
+      box-shadow: var(--shadow-lg);
+      z-index: 2000;
+      transition: transform 0.3s ease;
+      font-weight: 600;
+    }
+    
+    .toast.show {
+      transform: translateX(-50%) translateY(0);
+    }
+    
+    /* ===== CONFETTI ===== */
+    .confetti-container {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 9999;
+      overflow: hidden;
+    }
+    
+    .confetti {
+      position: absolute;
+      width: 10px;
+      height: 10px;
+      border-radius: 2px;
+      animation: confettiFall 3s ease-out forwards;
+    }
+    
+    @keyframes confettiFall {
+      0% {
+        transform: translateY(-20px) rotate(0deg);
+        opacity: 1;
+      }
+      100% {
+        transform: translateY(100vh) rotate(720deg);
+        opacity: 0;
+      }
+    }
+    
+    /* ===== SPINNER ===== */
+    .spinner {
+      animation: rotate 2s linear infinite;
+      width: 20px;
+      height: 20px;
+    }
+    
+    .spinner circle {
+      stroke: currentColor;
+      stroke-linecap: round;
+      animation: dash 1.5s ease-in-out infinite;
+      fill: none;
+      stroke-width: 4;
+    }
+    
+    @keyframes rotate {
+      100% { transform: rotate(360deg); }
+    }
+    
+    @keyframes dash {
+      0% {
+        stroke-dasharray: 1, 150;
+        stroke-dashoffset: 0;
+      }
+      50% {
+        stroke-dasharray: 90, 150;
+        stroke-dashoffset: -35;
+      }
+      100% {
+        stroke-dasharray: 90, 150;
+        stroke-dashoffset: -124;
+      }
+    }
+    
+    /* ===== INFO BANNER ===== */
+    .info-banner {
+      background: #FEF3C7;
+      color: #92400E;
+      padding: var(--space-md);
+      text-align: center;
+      font-size: 0.875rem;
+    }
+    
+    .info-banner button {
+      background: none;
+      border: none;
+      color: inherit;
+      text-decoration: underline;
+      cursor: pointer;
+      font-family: inherit;
+      font-size: inherit;
+      margin-left: var(--space-sm);
+    }
+    
+    /* ===== EMPTY STATE ===== */
+    .empty-state {
+      text-align: center;
+      padding: var(--space-xl);
+      color: var(--text-muted);
+    }
+    
+    .empty-state-icon {
+      font-size: 3rem;
+      margin-bottom: var(--space-md);
+      opacity: 0.5;
+    }
+    
+    /* ===== RESPONSIVE ===== */
+    @media (min-width: 768px) {
+      .blob {
+        width: 180px;
+        height: 180px;
+      }
+      
+      .chart-container {
+        height: 180px;
+      }
+      
+      .modal {
+        padding: var(--space-2xl);
+      }
+    }
+    
+    @media (min-width: 1024px) {
+      .main-grid {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: var(--space-lg);
+      }
+      
+      .main-grid > .card:first-child {
+        grid-column: 1 / -1;
+      }
+    }
+    
+    /* Touch targets */
+    @media (hover: none) {
+      button, .day-cell, .frequency-option {
+        min-height: 44px;
+      }
+    }
+    
+    /* Prevent zoom on input focus (iOS) */
+    @media screen and (max-width: 768px) {
+      input, select, textarea {
+        font-size: 16px !important;
+      }
+    }
+    
+    /* ===== SCREEN READER ONLY ===== */
+    .sr-only {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      padding: 0;
+      margin: -1px;
+      overflow: hidden;
+      clip: rect(0, 0, 0, 0);
+      white-space: nowrap;
+      border: 0;
+    }
+  </style>
+</head>
+<body>
+  <!-- Header -->
+  <header class="header">
+    <button class="header-btn" id="menu-btn" aria-label="Open menu">☰</button>
+    <h1 class="header-title">Flow & Focus</h1>
+    <button class="header-btn" id="settings-btn" aria-label="Open settings" aria-expanded="false">⚙️</button>
+  </header>
+  
+  <!-- Main Content -->
+  <main class="container" id="main-content" style="display: none;">
+    <!-- Countdown Card -->
+    <div class="card countdown-card">
+      <div class="card-title">Next Reality Check</div>
+      <div class="countdown-timer" id="countdown-timer" role="timer" aria-live="polite">--:--</div>
+      <div class="countdown-progress-container">
+        <div class="countdown-progress" id="countdown-progress" role="progressbar" aria-valuenow="0" aria-valuemin="0" aria-valuemax="100"></div>
+      </div>
+    </div>
+    
+    <!-- Blob Character -->
+    <div class="card">
+      <div class="blob-container">
+        <div class="blob grind" id="blob" aria-label="Productivity character">
+          <div class="blob-eyes">
+            <div class="blob-eye"></div>
+            <div class="blob-eye"></div>
+          </div>
+          <div class="blob-mouth"></div>
+        </div>
+        <div class="blob-message" id="blob-message" aria-live="polite"></div>
+      </div>
+      
+      <!-- Slider -->
+      <div class="slider-container">
+        <label class="slider-label" for="flow-slider">How are you doing right now?</label>
+        <input 
+          type="range" 
+          id="flow-slider" 
+          min="0" 
+          max="100" 
+          value="50"
+          aria-label="Rate your productivity from 0 to 100"
+        >
+        <div class="slider-labels">
+          <span>Distracted</span>
+          <span class="current-value" id="slider-value">50</span>
+          <span>Peak Focus</span>
+        </div>
+      </div>
+      
+      <!-- Activity Select -->
+      <div class="activity-select-container">
+        <label for="activity-tag">What are you doing? (Optional)</label>
+        <select id="activity-tag">
+          <option value="">Select activity...</option>
+          <option value="deep-work">🧠 Deep Work</option>
+          <option value="meetings">💼 Meetings</option>
+          <option value="email">📧 Email/Admin</option>
+          <option value="learning">📚 Learning</option>
+          <option value="creative">🎨 Creative Work</option>
+          <option value="break">☕ Break</option>
+          <option value="distracted">📱 Distracted</option>
+          <option value="other">🔧 Other</option>
+        </select>
+      </div>
+      
+      <!-- Log Button -->
+      <button class="primary-btn" id="log-now-btn">
+        <span class="btn-text">Log Now</span>
+        <span class="btn-loader" style="display:none;">
+          <svg class="spinner" viewBox="0 0 50 50">
+            <circle cx="25" cy="25" r="20"></circle>
+          </svg>
+        </span>
+      </button>
+    </div>
+    
+    <div class="main-grid">
+      <!-- Daily Score -->
+      <div class="card daily-score-card">
+        <div>
+          <div class="card-title">Today's Average</div>
+          <div class="daily-average" id="daily-average">--<span>/100</span></div>
+          <div class="logs-count" id="logs-count">No logs yet today</div>
+        </div>
+        <div class="mini-chart" id="mini-chart" aria-label="Today's logs visualization"></div>
+      </div>
+      
+      <!-- Weekly Chart -->
+      <div class="card weekly-chart">
+        <h3>This Week</h3>
+        <div class="chart-container" id="weekly-chart-container" role="img" aria-label="Weekly productivity chart"></div>
+      </div>
+      
+      <!-- Monthly Calendar -->
+      <div class="card monthly-calendar">
+        <div class="calendar-header">
+          <button class="nav-btn" id="prev-month" aria-label="Previous month">◀</button>
+          <h3 id="current-month">December 2024</h3>
+          <button class="nav-btn" id="next-month" aria-label="Next month">▶</button>
+        </div>
+        <div class="calendar-grid" id="calendar-grid" role="grid" aria-label="Monthly productivity calendar">
+          <div class="day-name" role="columnheader">S</div>
+          <div class="day-name" role="columnheader">M</div>
+          <div class="day-name" role="columnheader">T</div>
+          <div class="day-name" role="columnheader">W</div>
+          <div class="day-name" role="columnheader">T</div>
+          <div class="day-name" role="columnheader">F</div>
+          <div class="day-name" role="columnheader">S</div>
+        </div>
+      </div>
+    </div>
+  </main>
+  
+  <!-- Onboarding Modal -->
+  <div class="modal-overlay" id="onboarding-modal" role="dialog" aria-modal="true" aria-labelledby="onboarding-title">
+    <div class="modal">
+      <!-- Step 1: Welcome -->
+      <div class="onboarding-step active" data-step="1">
+        <div class="onboarding-emoji">🎯</div>
+        <h2 class="modal-title" id="onboarding-title">Welcome to Flow & Focus</h2>
+        <p class="modal-subtitle">Your personalized productivity intervention system</p>
+        <p style="text-align: center; color: var(--text-muted); margin-bottom: var(--space-lg);">
+          Get "Reality Checks" at regular intervals to snap out of autopilot and course-correct your day.
+        </p>
+        <button class="primary-btn" id="onboarding-next-1">Get Started</button>
+      </div>
+      
+      <!-- Step 2: Frequency -->
+      <div class="onboarding-step" data-step="2">
+        <h2 class="modal-title">How often should I check in?</h2>
+        <div class="frequency-options" id="frequency-options">
+          <div class="frequency-option" data-hours="1">
+            <div class="frequency-option-title">⚡ Every 1 Hour</div>
+            <div class="frequency-option-desc">Frequent accountability</div>
+          </div>
+          <div class="frequency-option recommended selected" data-hours="2">
+            <div class="frequency-option-title">🎯 Every 2 Hours</div>
+            <div class="frequency-option-desc">Balanced rhythm</div>
+          </div>
+          <div class="frequency-option" data-hours="3">
+            <div class="frequency-option-title">🧠 Every 3 Hours</div>
+            <div class="frequency-option-desc">Deep work blocks</div>
+          </div>
+          <div class="frequency-option" data-hours="4">
+            <div class="frequency-option-title">🔧 Every 4 Hours</div>
+            <div class="frequency-option-desc">Extended sessions</div>
+          </div>
+        </div>
+        <button class="primary-btn" id="onboarding-next-2">Continue</button>
+      </div>
+      
+      <!-- Step 3: Active Hours -->
+      <div class="onboarding-step" data-step="3">
+        <h2 class="modal-title">When are you typically active?</h2>
+        <p class="modal-subtitle">We won't disturb you outside these hours.</p>
+        <div class="time-inputs">
+          <div>
+            <label for="onboard-start-time">Start Time</label>
+            <input type="time" id="onboard-start-time" value="09:00">
+          </div>
+          <div>
+            <label for="onboard-end-time">End Time</label>
+            <input type="time" id="onboard-end-time" value="22:00">
+          </div>
+        </div>
+        <label class="checkbox-label">
+          <input type="checkbox" id="onboard-quiet-weekends">
+          Quiet mode on weekends
+        </label>
+        <button class="primary-btn" id="onboarding-next-3">Continue</button>
+      </div>
+      
+      <!-- Step 4: Notifications -->
+      <div class="onboarding-step" data-step="4">
+        <h2 class="modal-title">Enable Reality Check Reminders?</h2>
+        <div class="notification-preview">
+          <strong>📱 Preview</strong>
+          "Reality Check: How were the last 2 hours?"
+        </div>
+        <p style="text-align: center; color: var(--text-muted); margin-bottom: var(--space-lg);">
+          Notifications are crucial for this system to work effectively.
+        </p>
+        <button class="primary-btn" id="enable-notifications-btn">Enable Notifications</button>
+        <button class="skip-btn" id="skip-notifications-btn">Skip (In-app reminders only)</button>
+      </div>
+      
+      <!-- Step 5: Confirmation -->
+      <div class="onboarding-step" data-step="5">
+        <div class="success-icon">✓</div>
+        <h2 class="modal-title">You're all set!</h2>
+        <p class="modal-subtitle">Next check-in: <span id="first-checkin-time">2 hours</span></p>
+        <p style="text-align: center; color: var(--text-muted); margin-bottom: var(--space-lg);">
+          Remember: Every log is a chance to course-correct. A low score at 11am doesn't define your day.
+        </p>
+        <button class="primary-btn" id="start-tracking-btn">Start Tracking</button>
+      </div>
+    </div>
+  </div>
+  
+  <!-- Notification Modal -->
+  <div class="modal-overlay" id="notification-modal" role="dialog" aria-modal="true" aria-labelledby="notification-modal-title">
+    <div class="modal">
+      <div class="notification-modal-content">
+        <h2 class="modal-title" id="notification-modal-title">⏰ Reality Check Time!</h2>
+        <p class="modal-subtitle" id="notification-message">How were the last few hours?</p>
+        
+        <div class="blob-container">
+          <div class="blob grind" id="modal-blob">
+            <div class="blob-eyes">
+              <div class="blob-eye"></div>
+              <div class="blob-eye"></div>
+            </div>
+            <div class="blob-mouth"></div>
+          </div>
+        </div>
+        
+        <div class="slider-container">
+          <input 
+            type="range" 
+            id="modal-flow-slider" 
+            min="0" 
+            max="100" 
+            value="50"
+            aria-label="Rate your productivity from 0 to 100"
+          >
+          <div class="slider-labels">
+            <span>Distracted</span>
+            <span class="current-value" id="modal-slider-value">50</span>
+            <span>Peak Focus</span>
+          </div>
+        </div>
+        
+        <button class="primary-btn" id="modal-log-btn">Log & Continue</button>
+        
+        <div class="snooze-buttons">
+          <button class="secondary-btn" id="snooze-15-btn">Snooze 15m</button>
+          <button class="secondary-btn" id="snooze-30-btn">Snooze 30m</button>
+        </div>
+      </div>
+    </div>
+  </div>
+  
+  <!-- Day Details Modal -->
+  <div class="modal-overlay" id="day-details-modal" role="dialog" aria-modal="true" aria-labelledby="day-details-title">
+    <div class="modal">
+      <h2 class="modal-title" id="day-details-title">Day Details</h2>
+      <div class="day-details-list" id="day-details-list"></div>
+      <button class="primary-btn" id="close-day-details">Close</button>
+    </div>
+  </div>
+  
+  <!-- Settings Panel -->
+  <div class="settings-overlay" id="settings-overlay"></div>
+  <div class="settings-panel" id="settings-panel" role="dialog" aria-label="Settings">
+    <div class="settings-header">
+      <h2>Settings</h2>
+      <button class="close-btn" id="close-settings" aria-label="Close settings">✕</button>
+    </div>
+    
+    <div class="settings-content">
+      <!-- Frequency -->
+      <div class="setting-group">
+        <label for="settings-frequency">Check-in Frequency</label>
+        <input 
+          type="range" 
+          id="settings-frequency" 
+          min="0.5" 
+          max="6" 
+          step="0.5"
+          value="2"
+        >
+        <div class="setting-value">
+          Every <strong id="settings-frequency-value">2</strong> hours
+        </div>
+      </div>
+      
+      <!-- Active Hours -->
+      <div class="setting-group">
+        <label>Active Hours</label>
+        <div class="time-inputs">
+          <div>
+            <label for="settings-start-time">Start</label>
+            <input type="time" id="settings-start-time" value="09:00">
+          </div>
+          <div>
+            <label for="settings-end-time">End</label>
+            <input type="time" id="settings-end-time" value="22:00">
+          </div>
+        </div>
+      </div>
+      
+      <!-- Quiet Mode -->
+      <div class="setting-group">
+        <label class="checkbox-label">
+          <input type="checkbox" id="settings-quiet-weekends">
+          Quiet mode on weekends
+        </label>
+      </div>
+      
+      <!-- Notifications -->
+      <div class="setting-group">
+        <label class="checkbox-label">
+          <input type="checkbox" id="settings-notifications" checked>
+          Enable browser notifications
+        </label>
+        <p class="setting-hint">
+          Permission: <strong id="permission-status">Unknown</strong>
+        </p>
+      </div>
+      
+      <!-- Test Notification -->
+      <div class="setting-group">
+        <button class="secondary-btn" id="test-notification-btn" style="width: 100%;">
+          🔔 Test Notification
+        </button>
+      </div>
+      
+      <!-- Data Management -->
+      <div class="setting-group">
+        <label>Data Management</label>
+        <div class="settings-buttons">
+          <button class="secondary-btn" id="export-data-btn">📥 Export Data (CSV)</button>
+          <button class="danger-btn" id="reset-app-btn">🗑️ Reset All Data</button>
+        </div>
+      </div>
+      
+      <!-- Next Check-in -->
+      <div class="setting-group info-box">
+        <strong>Next Reality Check:</strong>
+        <p id="next-checkin-display">Loading...</p>
+      </div>
+    </div>
+  </div>
+  
+  <!-- Confetti Container -->
+  <div class="confetti-container" id="confetti-container"></div>
+  
+  <script>
+    // ===== APP STATE =====
+    let currentYear = new Date().getFullYear();
+    let currentMonth = new Date().getMonth();
+    let notificationTimer = null;
+    let countdownInterval = null;
+    let selectedFrequency = 2;
+    
+    // BroadcastChannel for multi-tab sync
+    let syncChannel = null;
+    try {
+      syncChannel = new BroadcastChannel('flow-focus-sync');
+      syncChannel.onmessage = handleSyncMessage;
+    } catch (e) {
+      console.log('BroadcastChannel not supported');
+    }
+    
+    // ===== UTILITY FUNCTIONS =====
+    function getSettings() {
+      try {
+        const settings = JSON.parse(localStorage.getItem('userSettings') || '{}');
+        return {
+          interventionHours: settings.interventionHours || 2,
+          activeHoursStart: settings.activeHoursStart || '09:00',
+          activeHoursEnd: settings.activeHoursEnd || '22:00',
+          quietModeWeekends: settings.quietModeWeekends || false,
+          notificationsEnabled: settings.notificationsEnabled !== false,
+          hasCompletedOnboarding: settings.hasCompletedOnboarding || false
+        };
+      } catch (e) {
+        return {
+          interventionHours: 2,
+          activeHoursStart: '09:00',
+          activeHoursEnd: '22:00',
+          quietModeWeekends: false,
+          notificationsEnabled: true,
+          hasCompletedOnboarding: false
+        };
+      }
+    }
+    
+    function saveSettings(settings) {
+      try {
+        localStorage.setItem('userSettings', JSON.stringify(settings));
+        if (syncChannel) {
+          syncChannel.postMessage({ type: 'settings-updated', data: settings });
+        }
+      } catch (e) {
+        console.error('Failed to save settings:', e);
+        showToast('Storage full! Please export and reset.');
+      }
+    }
+    
+    function getLogs() {
+      try {
+        return JSON.parse(localStorage.getItem('logs') || '[]');
+      } catch (e) {
+        return [];
+      }
+    }
+    
+    function saveLogs(logs) {
+      try {
+        localStorage.setItem('logs', JSON.stringify(logs));
+      } catch (e) {
+        if (e.name === 'QuotaExceededError') {
+          showToast('Storage full! Please export and reset.');
+        }
+      }
+    }
+    
+    function getLastLog() {
+      const logs = getLogs();
+      return logs.length > 0 ? logs[logs.length - 1] : null;
+    }
+    
+    function getLogsForDay(dayId) {
+      const logs = getLogs();
+      return logs.filter(log => log.dayId === dayId);
+    }
+    
+    function getDailyAverage(dayId) {
+      const logs = getLogsForDay(dayId);
+      if (logs.length === 0) return null;
+      
+      let totalWeightedScore = 0;
+      let totalHours = 0;
+      
+      logs.forEach(log => {
+        const duration = log.duration || 2;
+        totalWeightedScore += log.score * duration;
+        totalHours += duration;
+      });
+      
+      return Math.round(totalWeightedScore / totalHours);
+    }
+    
+    function getTodayId() {
+      return new Date().toISOString().split('T')[0];
+    }
+    
+    function getWeeklyData() {
+      const today = new Date();
+      const weekData = [];
+      
+      for (let i = 6; i >= 0; i--) {
+        const date = new Date(today);
+        date.setDate(date.getDate() - i);
+        const dayId = date.toISOString().split('T')[0];
+        const avg = getDailyAverage(dayId);
+        
+        weekData.push({
+          dayId,
+          dayName: date.toLocaleDateString('en-US', { weekday: 'short' }),
+          average: avg
+        });
+      }
+      
+      return weekData;
+    }
+    
+    function getMonthlyData(year, month) {
+      const daysInMonth = new Date(year, month + 1, 0).getDate();
+      const monthData = [];
+      
+      for (let day = 1; day <= daysInMonth; day++) {
+        const date = new Date(year, month, day);
+        const dayId = date.toISOString().split('T')[0];
+        const avg = getDailyAverage(dayId);
+        
+        monthData.push({
+          day,
+          dayId,
+          average: avg,
+          dayOfWeek: date.getDay()
+        });
+      }
+      
+      return monthData;
+    }
+    
+    // ===== LOGGING =====
+    function saveLog(score, activity = '') {
+      const logs = getLogs();
+      const now = new Date();
+      const settings = getSettings();
+      
+      const log = {
+        id: now.getTime().toString(),
+        timestamp: now.toISOString(),
+        score: score,
+        activity: activity,
+        dayId: now.toISOString().split('T')[0],
+        duration: settings.interventionHours
+      };
+      
+      logs.push(log);
+      saveLogs(logs);
+      
+      // Reset snooze count
+      localStorage.setItem('snoozeCount', '0');
+      
+      // Broadcast to other tabs
+      if (syncChannel) {
+        syncChannel.postMessage({ type: 'log-created', data: log });
+      }
+      
+      // Schedule next notification
+      scheduleNextNotification();
+      
+      return log;
+    }
+    
+    function handleLog() {
+      const slider = document.getElementById('flow-slider');
+      const activity = document.getElementById('activity-tag').value;
+      const score = parseInt(slider.value);
+      
+      // Show loading
+      const btn = document.getElementById('log-now-btn');
+      btn.querySelector('.btn-text').style.display = 'none';
+      btn.querySelector('.btn-loader').style.display = 'inline';
+      btn.disabled = true;
+      
+      setTimeout(() => {
+        saveLog(score, activity);
+        
+        // Show feedback based on score
+        showFeedback(score);
+        
+        // Reset button
+        btn.querySelector('.btn-text').style.display = 'inline';
+        btn.querySelector('.btn-loader').style.display = 'none';
+        btn.disabled = false;
+        
+        // Update UI
+        updateDailyScore();
+        renderWeeklyChart();
+        renderMonthlyCalendar(currentYear, currentMonth);
+        
+        // Reset slider to 50
+        slider.value = 50;
+        document.getElementById('slider-value').textContent = '50';
+        updateBlobState(50);
+        document.getElementById('activity-tag').value = '';
+        
+        showToast('Logged successfully! 🎉');
+        
+        // Show confetti for high scores
+        if (score >= 71) {
+          showConfetti();
+        }
+      }, 300);
+    }
+    
+    function handleModalLog() {
+      const slider = document.getElementById('modal-flow-slider');
+      const score = parseInt(slider.value);
+      
+      saveLog(score, '');
+      
+      // Close modal
+      document.getElementById('notification-modal').classList.remove('active');
+      
+      // Show feedback
+      showFeedback(score);
+      
+      // Update main UI
+      document.getElementById('flow-slider').value = score;
+      document.getElementById('slider-value').textContent = score;
+      updateBlobState(score);
+      updateDailyScore();
+      renderWeeklyChart();
+      renderMonthlyCalendar(currentYear, currentMonth);
+      
+      showToast('Logged successfully! 🎉');
+      
+      if (score >= 71) {
+        showConfetti();
+      }
+    }
+    
+    function showFeedback(score) {
+      const messageEl = document.getElementById('blob-message');
+      messageEl.classList.remove('show', 'slump', 'grind', 'flow');
+      
+      let message = '';
+      let className = '';
+      
+      if (score <= 30) {
+        const settings = getSettings();
+        const now = new Date();
+        const endHour = parseInt(settings.activeHoursEnd.split(':')[0]);
+        const hoursLeft = Math.max(0, endHour - now.getHours());
+        message = `You're in a slump, but the day isn't over. You have ${hoursLeft} hours left to turn this around.`;
+        className = 'slump';
+      } else if (score <= 70) {
+        message = "Good momentum. Stay consistent! ⚡";
+        className = 'grind';
+      } else {
+        message = "🔥 Flow State Activated! This is high-value time.";
+        className = 'flow';
+      }
+      
+      messageEl.textContent = message;
+      messageEl.classList.add(className);
+      
+      setTimeout(() => {
+        messageEl.classList.add('show');
+      }, 100);
+      
+      // Hide after 5 seconds
+      setTimeout(() => {
+        messageEl.classList.remove('show');
+      }, 5000);
+    }
+    
+    // ===== BLOB STATE =====
+    function updateBlobState(value) {
+      const blob = document.getElementById('blob');
+      const modalBlob = document.getElementById('modal-blob');
+      
+      [blob, modalBlob].forEach(b => {
+        if (!b) return;
+        b.classList.remove('slump', 'grind', 'flow');
+        
+        if (value <= 30) {
+          b.classList.add('slump');
+        } else if (value <= 70) {
+          b.classList.add('grind');
+        } else {
+          b.classList.add('flow');
+        }
+      });
+      
+      // Update slider thumb color
+      const thumb = value <= 30 ? 'var(--slump-color)' : value <= 70 ? 'var(--grind-color)' : 'var(--flow-color)';
+      document.documentElement.style.setProperty('--thumb-color', thumb);
+    }
+    
+    // ===== UI RENDERING =====
+    function updateDailyScore() {
+      const todayId = getTodayId();
+      const logs = getLogsForDay(todayId);
+      const avg = getDailyAverage(todayId);
+      
+      const avgEl = document.getElementById('daily-average');
+      const countEl = document.getElementById('logs-count');
+      const chartEl = document.getElementById('mini-chart');
+      
+      if (avg !== null) {
+        avgEl.innerHTML = `${avg}<span>/100</span>`;
+      } else {
+        avgEl.innerHTML = `--<span>/100</span>`;
+      }
+      
+      countEl.textContent = logs.length === 0 
+        ? 'No logs yet today' 
+        : `${logs.length} log${logs.length > 1 ? 's' : ''} today`;
+      
+      // Mini chart
+      chartEl.innerHTML = '';
+      logs.slice(-5).forEach(log => {
+        const bar = document.createElement('div');
+        bar.className = 'mini-bar';
+        const color = log.score < 40 ? 'var(--red-low)' : log.score < 70 ? 'var(--yellow-mid)' : 'var(--green-high)';
+        bar.style.background = color;
+        bar.style.height = `${Math.max(10, log.score * 0.4)}px`;
+        chartEl.appendChild(bar);
+      });
+    }
+    
+    function renderWeeklyChart() {
+      const weekData = getWeeklyData();
+      const container = document.getElementById('weekly-chart-container');
+      container.innerHTML = '';
+      
+      weekData.forEach((day, index) => {
+        const bar = document.createElement('div');
+        bar.className = 'bar';
+        bar.style.animationDelay = `${index * 0.1}s`;
+        
+        if (day.average === null) {
+          bar.innerHTML = `
+            <div class="bar-fill empty" style="height: 10px;"></div>
+            <span class="bar-label">${day.dayName}</span>
+          `;
+        } else {
+          let color;
+          if (day.average < 40) color = 'var(--red-low)';
+          else if (day.average < 70) color = 'var(--yellow-mid)';
+          else color = 'var(--green-high)';
+          
+          bar.innerHTML = `
+            <span class="bar-value">${day.average}</span>
+            <div class="bar-fill" style="height: ${Math.max(10, day.average * 1.2)}px; background: ${color};"></div>
+            <span class="bar-label">${day.dayName}</span>
+          `;
+        }
+        
+        container.appendChild(bar);
+      });
+    }
+    
+    function renderMonthlyCalendar(year, month) {
+      const monthData = getMonthlyData(year, month);
+      const grid = document.getElementById('calendar-grid');
+      const today = new Date();
+      
+      // Remove existing day cells
+      const existingCells = grid.querySelectorAll('.day-cell');
+      existingCells.forEach(cell => cell.remove());
+      
+      // Get first day offset
+      const firstDay = new Date(year, month, 1).getDay();
+      
+      // Add empty cells for offset
+      for (let i = 0; i < firstDay; i++) {
+        const emptyCell = document.createElement('div');
+        emptyCell.className = 'day-cell empty';
+        grid.appendChild(emptyCell);
+      }
+      
+      // Add day cells
+      monthData.forEach(day => {
+        const cell = document.createElement('div');
+        cell.className = 'day-cell';
+        cell.textContent = day.day;
+        cell.setAttribute('role', 'gridcell');
+        cell.setAttribute('tabindex', '0');
+        
+        // Color class
+        if (day.average === null) {
+          cell.classList.add('score-none');
+        } else if (day.average < 30) {
+          cell.classList.add('score-low');
+        } else if (day.average < 50) {
+          cell.classList.add('score-mid-low');
+        } else if (day.average < 70) {
+          cell.classList.add('score-mid');
+        } else {
+          cell.classList.add('score-high');
+        }
+        
+        // Today
+        const cellDate = new Date(year, month, day.day);
+        if (cellDate.toDateString() === today.toDateString()) {
+          cell.classList.add('today');
+        }
+        
+        // Future
+        if (cellDate > today) {
+          cell.classList.add('future');
+        }
+        
+        // Click handler
+        cell.addEventListener('click', () => {
+          if (!cell.classList.contains('future') && !cell.classList.contains('score-none')) {
+            showDayDetails(day.dayId);
+          }
+        });
+        
+        cell.addEventListener('keypress', (e) => {
+          if (e.key === 'Enter') {
+            cell.click();
+          }
+        });
+        
+        grid.appendChild(cell);
+      });
+      
+      // Update header
+      const monthNames = ['January', 'February', 'March', 'April', 'May', 'June',
+                          'July', 'August', 'September', 'October', 'November', 'December'];
+      document.getElementById('current-month').textContent = `${monthNames[month]} ${year}`;
+    }
+    
+    function showDayDetails(dayId) {
+      const logs = getLogsForDay(dayId);
+      const list = document.getElementById('day-details-list');
+      const title = document.getElementById('day-details-title');
+      
+      const date = new Date(dayId);
+      title.textContent = date.toLocaleDateString('en-US', { 
+        weekday: 'long', 
+        year: 'numeric', 
+        month: 'long', 
+        day: 'numeric' 
+      });
+      
+      if (logs.length === 0) {
+        list.innerHTML = '<div class="empty-state"><div class="empty-state-icon">📊</div>No logs for this day</div>';
+      } else {
+        list.innerHTML = logs.map(log => {
+          const time = new Date(log.timestamp).toLocaleTimeString('en-US', { 
+            hour: 'numeric', 
+            minute: '2-digit' 
+          });
+          const color = log.score < 40 ? 'var(--red-low)' : log.score < 70 ? 'var(--yellow-mid)' : 'var(--green-high)';
+          const activityLabels = {
+            'deep-work': '🧠 Deep Work',
+            'meetings': '💼 Meetings',
+            'email': '📧 Email/Admin',
+            'learning': '📚 Learning',
+            'creative': '🎨 Creative',
+            'break': '☕ Break',
+            'distracted': '📱 Distracted',
+            'other': '🔧 Other'
+          };
+          
+          return `
+            <div class="log-item">
+              <div>
+                <div class="log-time">${time}</div>
+                <div class="log-activity">${log.activity ? activityLabels[log.activity] || log.activity : 'No activity'}</div>
+              </div>
+              <div class="log-score" style="color: ${color};">${log.score}</div>
+            </div>
+          `;
+        }).join('');
+      }
+      
+      document.getElementById('day-details-modal').classList.add('active');
+    }
+    
+    // ===== NOTIFICATIONS =====
+    async function requestNotificationPermission() {
+      if (!('Notification' in window)) {
+        return false;
+      }
+      
+      if (Notification.permission === 'granted') {
+        return true;
+      }
+      
+      if (Notification.permission !== 'denied') {
+        const permission = await Notification.requestPermission();
+        return permission === 'granted';
+      }
+      
+      return false;
+    }
+    
+    function updatePermissionStatus() {
+      const statusEl = document.getElementById('permission-status');
+      if (!('Notification' in window)) {
+        statusEl.textContent = 'Not supported';
+        statusEl.style.color = 'var(--text-muted)';
+      } else if (Notification.permission === 'granted') {
+        statusEl.textContent = 'Granted';
+        statusEl.style.color = 'var(--green-high)';
+      } else if (Notification.permission === 'denied') {
+        statusEl.textContent = 'Denied';
+        statusEl.style.color = 'var(--red-low)';
+      } else {
+        statusEl.textContent = 'Not requested';
+        statusEl.style.color = 'var(--yellow-mid)';
+      }
+    }
+    
+    function scheduleNextNotification() {
+      const settings = getSettings();
+      const now = Date.now();
+      const lastLog = getLastLog();
+      
+      let nextTime;
+      
+      if (!lastLog) {
+        nextTime = now + (settings.interventionHours * 3600000);
+      } else {
+        const lastLogTime = new Date(lastLog.timestamp).getTime();
+        nextTime = lastLogTime + (settings.interventionHours * 3600000);
+      }
+      
+      // Check if within active hours
+      const nextDate = new Date(nextTime);
+      const isWeekend = nextDate.getDay() === 0 || nextDate.getDay() === 6;
+      
+      if (settings.quietModeWeekends && isWeekend) {
+        const daysUntilMonday = (8 - nextDate.getDay()) % 7 || 7;
+        nextDate.setDate(nextDate.getDate() + daysUntilMonday);
+        nextDate.setHours(parseInt(settings.activeHoursStart.split(':')[0]));
+        nextDate.setMinutes(parseInt(settings.activeHoursStart.split(':')[1] || 0));
+        nextTime = nextDate.getTime();
+      }
+      
+      const activeStart = parseInt(settings.activeHoursStart.split(':')[0]);
+      const activeEnd = parseInt(settings.activeHoursEnd.split(':')[0]);
+      const nextHour = nextDate.getHours();
+      
+      if (nextHour < activeStart) {
+        nextDate.setHours(activeStart);
+        nextDate.setMinutes(parseInt(settings.activeHoursStart.split(':')[1] || 0));
+        nextTime = nextDate.getTime();
+      } else if (nextHour >= activeEnd) {
+        nextDate.setDate(nextDate.getDate() + 1);
+        nextDate.setHours(activeStart);
+        nextDate.setMinutes(parseInt(settings.activeHoursStart.split(':')[1] || 0));
+        nextTime = nextDate.getTime();
+      }
+      
+      setNotificationTimer(nextTime);
+    }
+    
+    function setNotificationTimer(nextTime) {
+      if (notificationTimer) {
+        clearTimeout(notificationTimer);
+      }
+      
+      const now = Date.now();
+      const delay = nextTime - now;
+      
+      localStorage.setItem('nextNotificationTime', nextTime.toString());
+      
+      if (delay <= 0) {
+        triggerNotification();
+        return;
+      }
+      
+      notificationTimer = setTimeout(() => {
+        triggerNotification();
+      }, delay);
+      
+      updateCountdownDisplay();
+    }
+    
+    function triggerNotification() {
+      const settings = getSettings();
+      
+      const messages = [
+        `Reality Check: How were the last ${settings.interventionHours} hours?`,
+        'Quick reflection: Flow or friction?',
+        'Moment of truth—still on track?',
+        'Course-correct opportunity 🎯',
+        'Check-in time: Productive or distracted?'
+      ];
+      const message = messages[Math.floor(Math.random() * messages.length)];
+      
+      // Browser notification
+      if (settings.notificationsEnabled && Notification.permission === 'granted') {
+        try {
+          const notification = new Notification('Flow & Focus', {
+            body: message,
+            icon: 'data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><text y=".9em" font-size="90">🎯</text></svg>',
+            tag: 'flow-checkin',
+            requireInteraction: true
+          });
+          
+          notification.onclick = () => {
+            window.focus();
+            showNotificationModal(message);
+            notification.close();
+          };
+        } catch (e) {
+          console.log('Notification error:', e);
+        }
+      }
+      
+      // In-app modal if tab is visible
+      if (document.visibilityState === 'visible') {
+        showNotificationModal(message);
+      } else {
+        flashTitle('⏰ Time to log!');
+      }
+      
+      // Broadcast to other tabs
+      if (syncChannel) {
+        syncChannel.postMessage({ type: 'notification-shown' });
+      }
+    }
+    
+    function showNotificationModal(message) {
+      document.getElementById('notification-message').textContent = message;
+      document.getElementById('notification-modal').classList.add('active');
+      document.getElementById('modal-flow-slider').value = 50;
+      document.getElementById('modal-slider-value').textContent = '50';
+      updateBlobState(50);
+    }
+    
+    function snoozeNotification(minutes) {
+      const snoozeUntil = Date.now() + (minutes * 60000);
+      localStorage.setItem('snoozedUntil', snoozeUntil.toString());
+      
+      const snoozeCount = parseInt(localStorage.getItem('snoozeCount') || '0');
+      localStorage.setItem('snoozeCount', (snoozeCount + 1).toString());
+      
+      document.getElementById('notification-modal').classList.remove('active');
+      setNotificationTimer(snoozeUntil);
+      showToast(`Snoozed for ${minutes} minutes`);
+    }
+    
+    function updateCountdownDisplay() {
+      if (countdownInterval) {
+        clearInterval(countdownInterval);
+      }
+      
+      const timerEl = document.getElementById('countdown-timer');
+      const progressEl = document.getElementById('countdown-progress');
+      const nextCheckinEl = document.getElementById('next-checkin-display');
+      
+      countdownInterval = setInterval(() => {
+        const nextTime = parseInt(localStorage.getItem('nextNotificationTime') || '0');
+        const snoozedUntil = parseInt(localStorage.getItem('snoozedUntil') || '0');
+        const targetTime = Math.max(nextTime, snoozedUntil);
+        
+        if (targetTime === 0) {
+          timerEl.textContent = '--:--';
+          return;
+        }
+        
+        const now = Date.now();
+        const remaining = targetTime - now;
+        
+        if (remaining <= 0) {
+          timerEl.textContent = 'Check-in overdue';
+          timerEl.classList.add('overdue');
+          progressEl.style.width = '100%';
+          progressEl.style.background = 'var(--red-low)';
+          return;
+        }
+        
+        timerEl.classList.remove('overdue');
+        
+        const hours = Math.floor(remaining / 3600000);
+        const minutes = Math.floor((remaining % 3600000) / 60000);
+        
+        timerEl.textContent = `${hours}h ${minutes}m`;
+        
+        if (nextCheckinEl) {
+          const nextDate = new Date(targetTime);
+          nextCheckinEl.textContent = nextDate.toLocaleTimeString('en-US', { 
+            hour: 'numeric', 
+            minute: '2-digit' 
+          });
+        }
+        
+        // Progress bar
+        const settings = getSettings();
+        const totalTime = settings.interventionHours * 3600000;
+        const elapsed = totalTime - remaining;
+        const percentage = Math.min(100, Math.max(0, (elapsed / totalTime) * 100));
+        
+        progressEl.style.width = `${percentage}%`;
+        progressEl.setAttribute('aria-valuenow', Math.round(percentage));
+        
+        if (percentage < 80) {
+          progressEl.style.background = 'var(--green-high)';
+        } else if (percentage < 100) {
+          progressEl.style.background = 'var(--yellow-mid)';
+        } else {
+          progressEl.style.background = 'var(--red-low)';
+        }
+      }, 1000);
+    }
+    
+    let titleFlashInterval = null;
+    function flashTitle(text) {
+      const originalTitle = document.title;
+      let isFlashing = true;
+      
+      if (titleFlashInterval) {
+        clearInterval(titleFlashInterval);
+      }
+      
+      titleFlashInterval = setInterval(() => {
+        document.title = isFlashing ? text : originalTitle;
+        isFlashing = !isFlashing;
+      }, 1000);
+      
+      setTimeout(() => {
+        clearInterval(titleFlashInterval);
+        document.title = originalTitle;
+      }, 30000);
+      
+      const handleVisibility = () => {
+        if (document.visibilityState === 'visible') {
+          clearInterval(titleFlashInterval);
+          document.title = originalTitle;
+          document.removeEventListener('visibilitychange', handleVisibility);
+        }
+      };
+      document.addEventListener('visibilitychange', handleVisibility);
+    }
+    
+    // ===== MULTI-TAB SYNC =====
+    function handleSyncMessage(event) {
+      const { type, data } = event.data;
+      
+      switch (type) {
+        case 'log-created':
+          updateDailyScore();
+          renderWeeklyChart();
+          renderMonthlyCalendar(currentYear, currentMonth);
+          scheduleNextNotification();
+          break;
+          
+        case 'notification-shown':
+          if (notificationTimer) {
+            clearTimeout(notificationTimer);
+          }
+          break;
+          
+        case 'settings-updated':
+          loadSettingsUI();
+          scheduleNextNotification();
+          break;
+      }
+    }
+    
+    // ===== TOAST =====
+    function showToast(message, duration = 3000) {
+      const toast = document.createElement('div');
+      toast.className = 'toast';
+      toast.textContent = message;
+      toast.setAttribute('role', 'status');
+      toast.setAttribute('aria-live', 'polite');
+      document.body.appendChild(toast);
+      
+      setTimeout(() => toast.classList.add('show'), 10);
+      
+      setTimeout(() => {
+        toast.classList.remove('show');
+        setTimeout(() => toast.remove(), 300);
+      }, duration);
+    }
+    
+    // ===== CONFETTI =====
+    function showConfetti() {
+      const container = document.getElementById('confetti-container');
+      const colors = ['#A78BFA', '#2DD4BF', '#FBBF24', '#EF4444', '#10B981'];
+      
+      for (let i = 0; i < 50; i++) {
+        const confetti = document.createElement('div');
+        confetti.className = 'confetti';
+        confetti.style.left = `${Math.random() * 100}%`;
+        confetti.style.background = colors[Math.floor(Math.random() * colors.length)];
+        confetti.style.animationDelay = `${Math.random() * 0.5}s`;
+        confetti.style.animationDuration = `${2 + Math.random() * 2}s`;
+        container.appendChild(confetti);
+      }
+      
+      setTimeout(() => {
+        container.innerHTML = '';
+      }, 4000);
+    }
+    
+    // ===== ONBOARDING =====
+    function showOnboarding() {
+      document.getElementById('main-content').style.display = 'none';
+      document.getElementById('onboarding-modal').classList.add('active');
+    }
+    
+    function hideOnboarding() {
+      document.getElementById('onboarding-modal').classList.remove('active');
+      document.getElementById('main-content').style.display = 'block';
+    }
+    
+    function goToOnboardingStep(step) {
+      document.querySelectorAll('.onboarding-step').forEach(s => s.classList.remove('active'));
+      document.querySelector(`.onboarding-step[data-step="${step}"]`).classList.add('active');
+    }
+    
+    function completeOnboarding(notificationsEnabled) {
+      const settings = {
+        interventionHours: selectedFrequency,
+        activeHoursStart: document.getElementById('onboard-start-time').value,
+        activeHoursEnd: document.getElementById('onboard-end-time').value,
+        quietModeWeekends: document.getElementById('onboard-quiet-weekends').checked,
+        notificationsEnabled: notificationsEnabled,
+        hasCompletedOnboarding: true,
+        onboardedAt: new Date().toISOString()
+      };
+      
+      saveSettings(settings);
+      
+      // Update first checkin time display
+      document.getElementById('first-checkin-time').textContent = `${selectedFrequency} hour${selectedFrequency !== 1 ? 's' : ''}`;
+      
+      goToOnboardingStep(5);
+    }
+    
+    // ===== SETTINGS =====
+    function openSettings() {
+      loadSettingsUI();
+      updatePermissionStatus();
+      document.getElementById('settings-panel').classList.add('active');
+      document.getElementById('settings-overlay').classList.add('active');
+      document.getElementById('settings-btn').setAttribute('aria-expanded', 'true');
+    }
+    
+    function closeSettings() {
+      document.getElementById('settings-panel').classList.remove('active');
+      document.getElementById('settings-overlay').classList.remove('active');
+      document.getElementById('settings-btn').setAttribute('aria-expanded', 'false');
+    }
+    
+    function loadSettingsUI() {
+      const settings = getSettings();
+      
+      document.getElementById('settings-frequency').value = settings.interventionHours;
+      document.getElementById('settings-frequency-value').textContent = settings.interventionHours;
+      document.getElementById('settings-start-time').value = settings.activeHoursStart;
+      document.getElementById('settings-end-time').value = settings.activeHoursEnd;
+      document.getElementById('settings-quiet-weekends').checked = settings.quietModeWeekends;
+      document.getElementById('settings-notifications').checked = settings.notificationsEnabled;
+    }
+    
+    function saveSettingsFromUI() {
+      const settings = {
+        interventionHours: parseFloat(document.getElementById('settings-frequency').value),
+        activeHoursStart: document.getElementById('settings-start-time').value,
+        activeHoursEnd: document.getElementById('settings-end-time').value,
+        quietModeWeekends: document.getElementById('settings-quiet-weekends').checked,
+        notificationsEnabled: document.getElementById('settings-notifications').checked,
+        hasCompletedOnboarding: true
+      };
+      
+      saveSettings(settings);
+      scheduleNextNotification();
+      showToast('Settings saved');
+    }
+    
+    // ===== DATA EXPORT =====
+    function exportDataAsCSV() {
+      const logs = getLogs();
+      
+      if (logs.length === 0) {
+        showToast('No data to export');
+        return;
+      }
+      
+      let csv = 'Date,Time,Score,Activity,Daily Average\n';
+      
+      logs.forEach(log => {
+        const date = new Date(log.timestamp);
+        const dateStr = date.toLocaleDateString();
+        const timeStr = date.toLocaleTimeString();
+        const dailyAvg = getDailyAverage(log.dayId);
+        
+        csv += `${dateStr},${timeStr},${log.score},${log.activity || 'N/A'},${dailyAvg}\n`;
+      });
+      
+      const blob = new Blob([csv], { type: 'text/csv' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = `flow-focus-data-${new Date().toISOString().split('T')[0]}.csv`;
+      a.click();
+      URL.revokeObjectURL(url);
+      
+      showToast('Data exported!');
+    }
+    
+    function resetApp() {
+      if (confirm('Are you sure you want to reset all data? This cannot be undone.')) {
+        if (confirm('This will delete ALL your logs and settings. Continue?')) {
+          localStorage.clear();
+          window.location.reload();
+        }
+      }
+    }
+    
+    // ===== DATA VALIDATION =====
+    function validateAndRepairData() {
+      try {
+        const logs = JSON.parse(localStorage.getItem('logs') || '[]');
+        
+        const validLogs = logs.filter(log => 
+          log.timestamp && 
+          typeof log.score === 'number' && 
+          log.score >= 0 && 
+          log.score <= 100
+        );
+        
+        if (validLogs.length !== logs.length) {
+          console.warn(`Removed ${logs.length - validLogs.length} invalid logs`);
+          localStorage.setItem('logs', JSON.stringify(validLogs));
+        }
+        
+        return validLogs;
+      } catch (e) {
+        console.error('Data corruption detected:', e);
+        if (confirm('Data is corrupted. Reset app?')) {
+          localStorage.clear();
+          window.location.reload();
+        }
+        return [];
+      }
+    }
+    
+    // ===== EVENT LISTENERS =====
+    function attachEventListeners() {
+      // Slider
+      const slider = document.getElementById('flow-slider');
+      const modalSlider = document.getElementById('modal-flow-slider');
+      
+      slider.addEventListener('input', (e) => {
+        const value = parseInt(e.target.value);
+        document.getElementById('slider-value').textContent = value;
+        updateBlobState(value);
+      });
+      
+      modalSlider.addEventListener('input', (e) => {
+        const value = parseInt(e.target.value);
+        document.getElementById('modal-slider-value').textContent = value;
+        updateBlobState(value);
+      });
+      
+      // Log button
+      document.getElementById('log-now-btn').addEventListener('click', handleLog);
+      document.getElementById('modal-log-btn').addEventListener('click', handleModalLog);
+      
+      // Snooze buttons
+      document.getElementById('snooze-15-btn').addEventListener('click', () => snoozeNotification(15));
+      document.getElementById('snooze-30-btn').addEventListener('click', () => snoozeNotification(30));
+      
+      // Settings
+      document.getElementById('settings-btn').addEventListener('click', openSettings);
+      document.getElementById('close-settings').addEventListener('click', closeSettings);
+      document.getElementById('settings-overlay').addEventListener('click', closeSettings);
+      
+      document.getElementById('settings-frequency').addEventListener('input', (e) => {
+        document.getElementById('settings-frequency-value').textContent = e.target.value;
+      });
+      
+      document.querySelectorAll('#settings-panel input').forEach(input => {
+        input.addEventListener('change', saveSettingsFromUI);
+      });
+      
+      document.getElementById('test-notification-btn').addEventListener('click', () => {
+        if (Notification.permission === 'granted') {
+          new Notification('Flow & Focus Test', {
+            body: 'Notifications are working! 🎉',
+            icon: 'data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><text y=".9em" font-size="90">🎯</text></svg>'
+          });
+        } else {
+          showToast('Notifications not enabled');
+        }
+      });
+      
+      document.getElementById('export-data-btn').addEventListener('click', exportDataAsCSV);
+      document.getElementById('reset-app-btn').addEventListener('click', resetApp);
+      
+      // Calendar navigation
+      document.getElementById('prev-month').addEventListener('click', () => {
+        currentMonth--;
+        if (currentMonth < 0) {
+          currentMonth = 11;
+          currentYear--;
+        }
+        renderMonthlyCalendar(currentYear, currentMonth);
+      });
+      
+      document.getElementById('next-month').addEventListener('click', () => {
+        currentMonth++;
+        if (currentMonth > 11) {
+          currentMonth = 0;
+          currentYear++;
+        }
+        renderMonthlyCalendar(currentYear, currentMonth);
+      });
+      
+      // Day details modal
+      document.getElementById('close-day-details').addEventListener('click', () => {
+        document.getElementById('day-details-modal').classList.remove('active');
+      });
+      
+      // Onboarding
+      document.getElementById('onboarding-next-1').addEventListener('click', () => goToOnboardingStep(2));
+      
+      document.querySelectorAll('.frequency-option').forEach(option => {
+        option.addEventListener('click', () => {
+          document.querySelectorAll('.frequency-option').forEach(o => o.classList.remove('selected'));
+          option.classList.add('selected');
+          selectedFrequency = parseFloat(option.dataset.hours);
+        });
+      });
+      
+      document.getElementById('onboarding-next-2').addEventListener('click', () => goToOnboardingStep(3));
+      document.getElementById('onboarding-next-3').addEventListener('click', () => goToOnboardingStep(4));
+      
+      document.getElementById('enable-notifications-btn').addEventListener('click', async () => {
+        const granted = await requestNotificationPermission();
+        completeOnboarding(granted);
+      });
+      
+      document.getElementById('skip-notifications-btn').addEventListener('click', () => {
+        completeOnboarding(false);
+      });
+      
+      document.getElementById('start-tracking-btn').addEventListener('click', () => {
+        hideOnboarding();
+        initApp();
+      });
+      
+      // Keyboard navigation
+      document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape') {
+          const notificationModal = document.getElementById('notification-modal');
+          const dayDetailsModal = document.getElementById('day-details-modal');
+          const settingsPanel = document.getElementById('settings-panel');
+          
+          if (settingsPanel.classList.contains('active')) {
+            closeSettings();
+          } else if (dayDetailsModal.classList.contains('active')) {
+            dayDetailsModal.classList.remove('active');
+          }
+          // Don't close notification modal with Escape - user should log or snooze
+        }
+      });
+      
+      // Enter to submit on slider
+      slider.addEventListener('keypress', (e) => {
+        if (e.key === 'Enter') {
+          document.getElementById('log-now-btn').click();
+        }
+      });
+      
+      // Menu button (could open a sidebar in future)
+      document.getElementById('menu-btn').addEventListener('click', () => {
+        showToast('Menu coming soon!');
+      });
+    }
+    
+    // ===== INITIALIZATION =====
+    function initApp() {
+      validateAndRepairData();
+      updateDailyScore();
+      renderWeeklyChart();
+      renderMonthlyCalendar(currentYear, currentMonth);
+      updateCountdownDisplay();
+      scheduleNextNotification();
+      loadSettingsUI();
+      updatePermissionStatus();
+      
+      // Check for overdue notification
+      const nextTime = parseInt(localStorage.getItem('nextNotificationTime') || '0');
+      if (nextTime > 0 && nextTime < Date.now()) {
+        setTimeout(() => {
+          triggerNotification();
+        }, 1000);
+      }
+      
+      // Welcome back message
+      const lastLog = getLastLog();
+      if (lastLog) {
+        const hoursSince = (Date.now() - new Date(lastLog.timestamp).getTime()) / 3600000;
+        if (hoursSince > 24) {
+          showToast(`Welcome back! It's been ${Math.floor(hoursSince)} hours.`);
+        }
+      }
+    }
+    
+    // ===== DOM READY =====
+    document.addEventListener('DOMContentLoaded', () => {
+      attachEventListeners();
+      
+      const settings = getSettings();
+      
+      if (!settings.hasCompletedOnboarding) {
+        showOnboarding();
+      } else {
+        document.getElementById('main-content').style.display = 'block';
+        initApp();
+      }
+    });
+  </script>
+</body>
+</html>
